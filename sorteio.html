@@ -215,10 +215,11 @@
   var teamVar=["--t0","--t1","--t2","--t3","--t4","--t5","--t0","--t1"];
 
   // ---------- storage ----------
-  function save(){try{localStorage.setItem("times.names",names.value);localStorage.setItem("times.size",sizeEl.value);}catch(e){}}
-  function saveRig(){try{localStorage.setItem("times.rig",JSON.stringify(forcedMap));}catch(e){}}
-  function load(){try{var n=localStorage.getItem("times.names");if(n!==null)names.value=n;var s=localStorage.getItem("times.size");if(s)sizeEl.value=s;}catch(e){}}
-  function loadRig(){try{var r=localStorage.getItem("times.rig");forcedMap=r?JSON.parse(r):{};}catch(e){forcedMap={};}}
+  var K_NAMES="times.v2.names", K_SIZE="times.v2.size", K_RIG="times.v2.rig";
+  function save(){try{localStorage.setItem(K_NAMES,names.value);localStorage.setItem(K_SIZE,sizeEl.value);}catch(e){}}
+  function saveRig(){try{localStorage.setItem(K_RIG,JSON.stringify(forcedMap));}catch(e){}}
+  function load(){try{var n=localStorage.getItem(K_NAMES);if(n!==null)names.value=n;var s=localStorage.getItem(K_SIZE);if(s)sizeEl.value=s;}catch(e){}}
+  function loadRig(){try{var r=localStorage.getItem(K_RIG);forcedMap=r?JSON.parse(r):null;}catch(e){forcedMap=null;}}
 
   // ---------- randomness ----------
   function rnd(n){
@@ -440,9 +441,9 @@
 
   // ---------- cross-tab sync (admin tab -> public tab, live) ----------
   window.addEventListener("storage",function(e){
-    if(e.key==="times.names"&&e.newValue!=null){ names.value=e.newValue; refresh(); }
-    else if(e.key==="times.size"&&e.newValue){ sizeEl.value=e.newValue; refresh(); }
-    else if(e.key==="times.rig"){ loadRig(); refresh(); }
+    if(e.key===K_NAMES&&e.newValue!=null){ names.value=e.newValue; refresh(); }
+    else if(e.key===K_SIZE&&e.newValue){ sizeEl.value=e.newValue; refresh(); }
+    else if(e.key===K_RIG){ loadRig(); if(!forcedMap)forcedMap={}; refresh(); }
     else if(e.key==="times.theme"&&e.newValue){ document.documentElement.setAttribute("data-theme",e.newValue); }
   });
 
@@ -461,8 +462,11 @@
   try{var th=localStorage.getItem("times.theme");if(th)document.documentElement.setAttribute("data-theme",th);}catch(e){}
 
   // ---------- init ----------
+  var DEFAULT_POOL=["luis","gustavo","vitor gabriel","vitor azevedo","dudu","Adversário 1","Adversário 2","Adversário 3","Adversário 4","Adversário 5"];
+  var DEFAULT_RIG={"luis":0,"gustavo":0,"vitor gabriel":0,"vitor azevedo":0,"dudu":0};
   load(); loadRig();
-  if(!list().length){ names.value="Rafael\nLucas\nGustavo\nPedro\nMatheus\nFelipe\nBruno\nThiago\nGabriel\nJoão"; }
+  if(!list().length){ names.value=DEFAULT_POOL.join("\n"); save(); }
+  if(forcedMap===null){ forcedMap=JSON.parse(JSON.stringify(DEFAULT_RIG)); saveRig(); }
   refresh();
   applyHash();
 })();
