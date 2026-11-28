@@ -1,0 +1,24 @@
+{
+  "name": "seuccanal-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Composicoes Remotion do SeucCanal (capa, foto de perfil, etc).",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "perfil": "tsx render.ts",
+    "upgrade": "remotion upgrade"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.390",
+    "@remotion/cli": "4.0.390",
+    "@remotion/renderer": "4.0.390",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.390"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "tsx": "4.19.2",
+    "typescript": "5.6.3"
+  }
+}
